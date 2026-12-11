@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>きもの庵なご</title>
+        <style>
+            /* 全体の基本設定 */
+            body {
+                margin: 0;
+                font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+                background-color: #f7f5f0;
+                color: #333;
+                overflow-x: hidden;
+            }
+
+            /* ヘッダー */
+            header {
+                height: 450px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            /* 背景動画 */
+            .header-video {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                min-width: 100%;
+                min-height: 100%;
+                width: auto;
+                height: auto;
+                z-index: 0;
+                transform: translate(-50%, -50%);
+                object-fit: cover;
+            }
+
+            header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.4);
+                z-index: 1;
+            }
+
+            .header-inner {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+                color: #ffffff;
+                padding: 20px;
+                animation: fadeInDown 1.2s ease-out forwards;
+            }
+
+            header h1 {
+                font-size: 3.5rem;
+                margin-top: 0;
+                margin-bottom: 15px;
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+            }
+
+            header p {
+                font-size: 1.3rem;
+                margin: 0;
+                text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+            }
+
+            /* メインコンテンツ */
+            main {
+                width: 100%;
+                margin: 0 auto;
+                padding: 50px 0 0 0;
+            }
+
+            article > h2 {
+                text-align: center;
+                font-size: 2rem;
+                margin-bottom: 10px;
+                color: #2c3e50;
+            }
+
+            article > p {
+                text-align: center;
+                color: #666;
+                margin-bottom: 50px;
+            }
+
+            /* 各商品のセクション */
+            section {
+                position: relative;
+                width: 100%;
+                margin: 0 0 40px 0;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                
+                opacity: 0;
+                transform: translateY(50px);
+                transition: opacity 0.8s ease, transform 0.8s ease;
+            }
+
+            section.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* 写真・動画の設定 */
+            .section-media {
+                width: 100%;
+                height: auto;
+                display: block;
+                margin: 0;
+                border-radius: 0;
+                transition: transform 0.6s ease;
+            }
+
+            section:hover .section-media {
+                transform: scale(1.05);
+            }
+
+            /* 写真の中央に大きく表示するテキストエリア */
+            .section-text {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 85%;
+                max-width: 800px;
+                background: rgba(0, 0, 0, 0.65);
+                padding: 30px 40px;
+                border-radius: 8px;
+                color: #ffffff;
+                text-align: center;
+                z-index: 2;
+                box-sizing: border-box;
+                pointer-events: none;
+            }
+
+            section h3 {
+                margin-top: 0;
+                color: #ffffff;
+                font-size: 2.2rem;
+                font-weight: bold;
+                margin-bottom: 15px;
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+            }
+
+            section p {
+                line-height: 1.8;
+                color: #ffffff;
+                font-size: 1.2rem;
+                margin: 0;
+                text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+            }
+
+            /* 一番下の動画エリア（写真と同じ画面幅100%に拡大） */
+            .bottom-video-area {
+                width: 100%;
+                margin: 20px 0 0 0;
+                padding: 0;
+                text-align: center;
+            }
+
+            .bottom-video-area h2 {
+                font-size: 2rem;
+                color: #2c3e50;
+                margin-bottom: 30px;
+            }
+
+            .video-wrapper {
+                position: relative;
+                width: 100%;
+                padding-top: 56.25%; /* 16:9の比率を維持して横幅いっぱいに表示 */
+                background-color: #000;
+                margin-bottom: 40px;
+            }
+
+            .video-wrapper iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border: none;
+            }
+
+            /* フォトギャラリーリンクボタンのエリア */
+            .bottom-link-area {
+                text-align: center;
+                margin: 40px auto 70px auto;
+                padding: 0 20px;
+            }
+
+            .gallery-link-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background-color: #2c3e50;
+                color: #ffffff;
+                text-decoration: none;
+                font-size: 1.2rem;
+                font-weight: bold;
+                padding: 18px 45px;
+                border-radius: 50px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                transition: background-color 0.3s ease, transform 0.3s ease;
+            }
+
+            .gallery-link-btn:hover {
+                background-color: #46627f;
+                transform: translateY(-3px);
+            }
+
+            /* フッター */
+            footer {
+                text-align: center;
+                padding: 30px;
+                background: #2c2c2c;
+                font-size: 0.9rem;
+                color: #ccc;
+            }
+
+            /* キーフレームアニメーション */
+            @keyframes fadeInDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <video class="header-video" autoplay loop muted playsinline poster="images/gaikan.jpg">
+                <source src="videos/kimono-header.mp4" type="video/mp4">
+                <img src="images/gaikan.jpg" alt="店舗外観">
+            </video>
+            <div class="header-inner">
+                <h1>きもの庵なご</h1>
+                <p>着物を通じてお客様の生活に豊かさを提供することをモットーとしています</p>
+            </div>
+        </header>        
+        
+        <main>
+            <article>
+                <h2>高校生が選ぶおすすめ商品</h2>
+                <p>高校生がオンラインショップのおすすめ商品をご紹介します</p>
+                
+                <section>
+                    <img src="images/草履.jpg" alt="草履の写真" class="section-media">
+                    <div class="section-text">
+                        <h3>【草履】カレンブロッソ×栗山紅型鼻緒 Lサイズ</h3>
+                        <p>人気ブランドのコラボ商品カレンブロッソ×栗山工房のカフェ草履です。黒色とターコイズブルーの組み合わせで、着物を引き立てながらも主張することができる草履です。</p>
+                    </div>
+                </section>
+                
+                <section>
+                    <video class="section-media" autoplay loop muted playsinline poster="images/帯.jpg">
+                        <source src="videos/obi-detail.mp4" type="video/mp4">
+                        <img src="images/帯.jpg" alt="帯の写真" class="section-media">
+                    </video>
+                    <div class="section-text">
+                        <h3>【名古屋帯】ふくい織物 小花柄 六通 九寸帯</h3>
+                        <p>小柄の無地帯のため合わせられる着物が多いです。</p>
+                    </div>
+                </section>
+                
+                <section>
+                    <img src="images/小紋.jpg" alt="小紋の写真" class="section-media">
+                    <div class="section-text">
+                        <h3>【小紋】さわやか三越ちりめんピンクベージュ</h3>
+                        <p>気軽なランチや観劇などのちょっとしたお出かけに最適な小紋です。</p>
+                    </div>
+                </section>
+                
+                <section>
+                    <img src="images/ゆかた.jpg" alt="ゆかたの写真" class="section-media">
+                    <div class="section-text">
+                        <h3>【ゆかた】ツモリチサト 水玉猫のあしあと</h3>
+                        <p>クリーム色の優しい地色にカラフルな水玉がとても素敵な心踊るゆかたです。</p>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 一番下に配置した動画プレイヤー（画面幅100%に拡大） -->
+            <div class="bottom-video-area">
+                <h2>紹介動画</h2>
+                <div class="video-wrapper">
+                    <iframe src="https://drive.google.com/file/d/1PaX4GemBuIFn_hn8xqzgdCs5LciXtVRV/preview" allow="autoplay; fullscreen"></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://drive.google.com/file/d/1ccA8jexNLAX4P3Gw4X95bgOmP0s1Nw5F/preview" allow="autoplay; fullscreen"></iframe>
+                </div>
+            </div>
+
+            <!-- フォトギャラリーへのリンクボタン -->
+            <div class="bottom-link-area">
+                <a href="https://yangxiangyangxiang468-tech.github.io/kimono-photo/" target="_blank" rel="noopener noreferrer" class="gallery-link-btn">
+                    👘 着物フォト
+                </a>
+            </div>
+        </main>
+        
+        <footer>
+            <small>&copy; 2018 Material Sweets.</small>   
+        </footer>        
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const sections = document.querySelectorAll('section');
+
+                const observerOptions = {
+                    root: null,
+                    threshold: 0.2
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            
+                            const video = entry.target.querySelector('video');
+                            if (video) {
+                                video.play().catch(() => {});
+                            }
+                        }
+                    });
+                }, observerOptions);
+
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+            });
+        </script>
+    </body>
+</html>
