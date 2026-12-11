@@ -22,20 +22,9 @@
                 justify-content: center;
                 position: relative;
                 overflow: hidden;
-            }
-
-            /* 背景動画 */
-            .header-video {
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                min-width: 100%;
-                min-height: 100%;
-                width: auto;
-                height: auto;
-                z-index: 0;
-                transform: translate(-50%, -50%);
-                object-fit: cover;
+                background-image: url('gaikan.jpg');
+                background-size: cover;
+                background-position: center;
             }
 
             header::before {
@@ -45,7 +34,7 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background-color: rgba(0, 0, 0, 0.4);
+                background-color: rgba(0, 0, 0, 0.45);
                 z-index: 1;
             }
 
@@ -82,6 +71,7 @@
                 text-align: center;
                 font-size: 2rem;
                 margin-bottom: 10px;
+                padding: 0 15px;
                 color: #2c3e50;
             }
 
@@ -89,6 +79,7 @@
                 text-align: center;
                 color: #666;
                 margin-bottom: 50px;
+                padding: 0 15px;
             }
 
             /* 各商品のセクション */
@@ -112,7 +103,7 @@
                 transform: translateY(0);
             }
 
-            /* 写真・動画の設定 */
+            /* 写真の設定 */
             .section-media {
                 width: 100%;
                 height: auto;
@@ -161,7 +152,7 @@
                 text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
             }
 
-            /* 一番下の動画エリア（写真と同じ画面幅100%に拡大） */
+            /* 一番下の動画エリア */
             .bottom-video-area {
                 width: 100%;
                 margin: 20px 0 0 0;
@@ -178,7 +169,7 @@
             .video-wrapper {
                 position: relative;
                 width: 100%;
-                padding-top: 56.25%; /* 16:9の比率を維持して横幅いっぱいに表示 */
+                padding-top: 56.25%;
                 background-color: #000;
                 margin-bottom: 40px;
             }
@@ -240,14 +231,59 @@
                     transform: translateY(0);
                 }
             }
+
+            /* ▼ スマホ・タブレット画面用のサイズ調整（画面幅768px以下） ▼ */
+            @media (max-width: 768px) {
+                header {
+                    height: 300px;
+                }
+                header h1 {
+                    font-size: 2.2rem;
+                    margin-bottom: 10px;
+                }
+                header p {
+                    font-size: 0.95rem;
+                    line-height: 1.5;
+                }
+                main {
+                    padding-top: 30px;
+                }
+                article > h2, .bottom-video-area h2 {
+                    font-size: 1.5rem;
+                }
+                article > p {
+                    font-size: 0.9rem;
+                    margin-bottom: 30px;
+                }
+                section {
+                    margin-bottom: 25px;
+                }
+                .section-media {
+                    min-height: 260px;
+                    object-fit: cover;
+                }
+                .section-text {
+                    width: 90%;
+                    padding: 16px 18px;
+                }
+                section h3 {
+                    font-size: 1.15rem;
+                    margin-bottom: 8px;
+                    line-height: 1.4;
+                }
+                section p {
+                    font-size: 0.85rem;
+                    line-height: 1.5;
+                }
+                .gallery-link-btn {
+                    font-size: 1rem;
+                    padding: 14px 32px;
+                }
+            }
         </style>
     </head>
     <body>
         <header>
-            <video class="header-video" autoplay loop muted playsinline poster="images/gaikan.jpg">
-                <source src="videos/kimono-header.mp4" type="video/mp4">
-                <img src="images/gaikan.jpg" alt="店舗外観">
-            </video>
             <div class="header-inner">
                 <h1>きもの庵なご</h1>
                 <p>着物を通じてお客様の生活に豊かさを提供することをモットーとしています</p>
@@ -260,7 +296,7 @@
                 <p>高校生がオンラインショップのおすすめ商品をご紹介します</p>
                 
                 <section>
-                    <img src="images/草履.jpg" alt="草履の写真" class="section-media">
+                    <img src="草履.jpg" alt="草履の写真" class="section-media">
                     <div class="section-text">
                         <h3>【草履】カレンブロッソ×栗山紅型鼻緒 Lサイズ</h3>
                         <p>人気ブランドのコラボ商品カレンブロッソ×栗山工房のカフェ草履です。黒色とターコイズブルーの組み合わせで、着物を引き立てながらも主張することができる草履です。</p>
@@ -268,10 +304,7 @@
                 </section>
                 
                 <section>
-                    <video class="section-media" autoplay loop muted playsinline poster="images/帯.jpg">
-                        <source src="videos/obi-detail.mp4" type="video/mp4">
-                        <img src="images/帯.jpg" alt="帯の写真" class="section-media">
-                    </video>
+                    <img src="帯.jpg" alt="帯の写真" class="section-media">
                     <div class="section-text">
                         <h3>【名古屋帯】ふくい織物 小花柄 六通 九寸帯</h3>
                         <p>小柄の無地帯のため合わせられる着物が多いです。</p>
@@ -279,7 +312,7 @@
                 </section>
                 
                 <section>
-                    <img src="images/小紋.jpg" alt="小紋の写真" class="section-media">
+                    <img src="小紋.jpg" alt="小紋の写真" class="section-media">
                     <div class="section-text">
                         <h3>【小紋】さわやか三越ちりめんピンクベージュ</h3>
                         <p>気軽なランチや観劇などのちょっとしたお出かけに最適な小紋です。</p>
@@ -287,7 +320,7 @@
                 </section>
                 
                 <section>
-                    <img src="images/ゆかた.jpg" alt="ゆかたの写真" class="section-media">
+                    <img src="ゆかた.jpg" alt="ゆかたの写真" class="section-media">
                     <div class="section-text">
                         <h3>【ゆかた】ツモリチサト 水玉猫のあしあと</h3>
                         <p>クリーム色の優しい地色にカラフルな水玉がとても素敵な心踊るゆかたです。</p>
@@ -295,7 +328,7 @@
                 </section>
             </article>
 
-            <!-- 一番下に配置した動画プレイヤー（画面幅100%に拡大） -->
+            <!-- 一番下に配置した動画プレイヤー -->
             <div class="bottom-video-area">
                 <h2>紹介動画</h2>
                 <div class="video-wrapper">
@@ -315,7 +348,7 @@
         </main>
         
         <footer>
-            <small>&copy; 2018 Material Sweets.</small>   
+            <small>&copy; 2026 きもの庵なご</small>   
         </footer>        
 
         <script>
@@ -331,11 +364,6 @@
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('is-visible');
-                            
-                            const video = entry.target.querySelector('video');
-                            if (video) {
-                                video.play().catch(() => {});
-                            }
                         }
                     });
                 }, observerOptions);
